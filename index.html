@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080d19"><meta name="description" content="AJMATCH — live football scores, fixtures and leagues.">
+  <title>AJMATCH — Football Live</title><link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <a class="brand" href="#" data-page="home"><span class="brand-mark">A<span>J</span></span><span>AJMATCH<small>YOUR WORLD OF FOOTBALL</small></span></a>
+    <div class="side-label">MENU</div>
+    <nav class="side-nav">
+      <a class="nav-link active" href="#" data-page="home"><b>⌂</b><span data-i18n="overview">Overview</span></a>
+      <a class="nav-link" href="#" data-page="live"><b class="live-dot">●</b><span data-i18n="live">Live Scores</span><i class="nav-count">3</i></a>
+      <a class="nav-link" href="#" data-page="matches"><b>▦</b><span data-i18n="matches">Matches</span></a>
+      <a class="nav-link" href="#" data-page="leagues"><b>♜</b><span data-i18n="leagues">Leagues</span></a>
+      <a class="nav-link" href="#" data-page="favorites"><b>☆</b><span data-i18n="favorites">Favorites</span></a>
+    </nav>
+    <div class="side-label competition-label">COMPETITIONS <button id="allLeagues">＋</button></div>
+    <div class="competition-list">
+      <button class="competition" data-league="Premier League"><span class="league-emblem purple">PL</span>Premier League</button>
+      <button class="competition" data-league="La Liga"><span class="league-emblem orange">LL</span>La Liga</button>
+      <button class="competition" data-league="Champions League"><span class="league-emblem blue">UCL</span>Champions League</button>
+      <button class="competition" data-league="Botola Pro"><span class="league-emblem green">BP</span>Botola Pro</button>
+    </div>
+    <div class="sidebar-bottom"><div class="upgrade-card"><span class="upgrade-icon">✦</span><strong>Football, without limits.</strong><p>All the action. One place.</p><button id="exploreBtn">Explore AJMATCH ↗</button></div><div class="profile-mini"><div class="avatar">AJ</div><span><b>Guest User</b><small>Free account</small></span><span class="more">•••</span></div></div>
+  </aside>
+
+  <main class="main-area">
+    <header class="topbar"><button class="mobile-brand" data-page="home">AJ<span>MATCH</span></button><div class="breadcrumb"><span>AJMATCH</span><b>/</b><strong id="pageName">Overview</strong></div>
+      <div class="top-actions"><label class="searchbox"><span>⌕</span><input id="searchInput" placeholder="Search teams, leagues..." autocomplete="off"><kbd>⌘ K</kbd></label>
+      <button class="icon-btn" id="themeToggle" title="Toggle theme">◐</button><select id="languageSelect" aria-label="Language"><option value="en">EN</option><option value="fr">FR</option><option value="ar">ع</option></select><button class="avatar top-avatar">AJ</button></div>
+    </header>
+
+    <section class="page-content" id="page-home">
+      <div class="welcome-row"><div><div class="eyebrow"><span class="pulse"></span> THE GAME NEVER STOPS</div><h1>Every match.<br><em>Every moment.</em></h1><p class="subheading">Your front-row seat to the world of football.</p></div><div class="date-chip"><span>◷</span><span id="todayLabel">MATCHDAY</span></div></div>
+      <div class="hero-banner"><div class="hero-glow"></div><div class="hero-copy"><span class="hero-tag">AJMATCH • MATCH CENTER</span><h2>THE WORLD<br>PLAYS HERE.</h2><p>Live scores, big moments and every competition that matters.</p><button class="primary-btn" data-go="live">Explore live scores <span>→</span></button></div><div class="hero-ball">⚽</div><div class="hero-stat"><small>FOOTBALL IS LIVE</small><strong>90<span>′</span></strong><span>ONE GAME. INFINITE STORIES.</span></div></div>
+      <div class="section-heading"><div><span class="section-kicker">RIGHT NOW</span><h2>Matchday center</h2></div><button class="text-btn" data-go="matches">All matches <span>→</span></button></div>
+      <div class="filter-row"><button class="filter-chip selected" data-filter="all">All matches</button><button class="filter-chip" data-filter="live">● Live</button><button class="filter-chip" data-filter="upcoming">Upcoming</button><button class="filter-chip" data-filter="finished">Finished</button></div>
+      <div class="match-grid" id="matchGrid"></div>
+      <div class="section-heading lower-heading"><div><span class="section-kicker">FOLLOW THE RACE</span><h2>Popular competitions</h2></div><button class="text-btn" data-go="leagues">View all <span>→</span></button></div>
+      <div class="league-grid" id="leagueGrid"></div>
+      <footer>© 2026 AJMATCH <span>Built for the love of football.</span><small>Demo scores are illustrative — connect a football data provider for live results.</small></footer>
+    </section>
+
+    <section class="page-content hidden" id="page-live"><div class="page-title"><div class="eyebrow"><span class="pulse"></span> MATCH CENTER</div><h1>Live <em>scores</em></h1><p class="subheading">Follow the action as it happens.</p></div><div class="filter-row"><button class="filter-chip selected" data-filter="all">All</button><button class="filter-chip" data-filter="live">● Live</button><button class="filter-chip" data-filter="upcoming">Upcoming</button><button class="filter-chip" data-filter="finished">Finished</button></div><div class="match-grid" id="liveGrid"></div></section>
+    <section class="page-content hidden" id="page-matches"><div class="page-title"><div class="eyebrow">FIXTURES & RESULTS</div><h1>All <em>matches</em></h1><p class="subheading">A full matchday overview.</p></div><div class="filter-row"><button class="filter-chip selected" data-filter="all">All</button><button class="filter-chip" data-filter="live">● Live</button><button class="filter-chip" data-filter="upcoming">Upcoming</button><button class="filter-chip" data-filter="finished">Finished</button></div><div class="match-grid" id="allMatchGrid"></div></section>
+    <section class="page-content hidden" id="page-leagues"><div class="page-title"><div class="eyebrow">THE BIG STAGES</div><h1>Explore <em>leagues</em></h1><p class="subheading">From local rivalries to the biggest nights in Europe.</p></div><div class="league-grid league-grid-large" id="allLeagueGrid"></div></section>
+    <section class="page-content hidden" id="page-favorites"><div class="page-title"><div class="eyebrow">YOUR PERSONAL MATCHDAY</div><h1>Your <em>favorites</em></h1><p class="subheading">Keep your favorite competitions close.</p></div><div id="favoriteContent"></div></section>
+  </main>
+</div>
+<nav class="mobile-nav"><button class="active" data-page="home">⌂<small>Home</small></button><button data-page="live">●<small>Live</small></button><button data-page="matches">▦<small>Matches</small></button><button data-page="leagues">♜<small>Leagues</small></button><button data-page="favorites">☆<small>Saved</small></button></nav>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
